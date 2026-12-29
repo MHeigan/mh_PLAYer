@@ -1,4 +1,4 @@
-# mh_PLAYer v2.12.5
+# mh_PLAYer v2.12.6
 
 **High-Performance CGI/VFX Image Sequence & Video Player for Windows**  
 Martin P. Heigan · [anti-matter-3d.com](https://anti-matter-3d.com/mhplayer)
@@ -10,7 +10,7 @@ Martin P. Heigan · [anti-matter-3d.com](https://anti-matter-3d.com/mhplayer)
 
 ## Download
 
-**[⬇ Download mh_PLAYer v2.12.5 (Windows x64)](https://anti-matter-3d.com/mh_player/mh_PLAYer_v2_12_5.zip)**
+**[⬇ Download mh_PLAYer v2.12.6 (Windows x64)](https://anti-matter-3d.com/mh_player/mh_PLAYer_v2_12_6.zip)**
 
 Or visit [anti-matter-3d.com/mhplayer](https://anti-matter-3d.com/mhplayer) for release notes and licensing. GitHub mirror: [Releases](https://github.com/MHeigan/mh_player/releases/latest).
 
@@ -22,7 +22,7 @@ mh_PLAYer is a professional image sequence and video player built for CGI and VF
 
 Version 2.12 adds a complete **EDL / Multi-Clip Timeline**, frame-accurate **Synced Remote Review** across machines, and **Python plugin scripting** — turning the player into a review and conform hub for the whole team.
 
-**v2.12.5** gathers every loader in the **File menu** — **Load A/B Compare** (**Ctrl+Alt+B**: choose A, then B), Multi-View Compare (**Ctrl+Alt+I**, or drop images onto its window), B source, audio, stereo, colour, stencil, annotations, playlist and EDL. **v2.12.4** put mh_PLAYer in Windows' **Open with** menu, made A/B compare drag-and-drop and fullscreen, let the sidebar follow what you do, and gave plugins text rendering. See [CHANGELOG.md](CHANGELOG.md).
+**v2.12.6** loads a video's sound with its picture, keeps exported audio in step with In/Out and the slate, and shows DJV-style **file information** in the status bar (size, channels, bit depth, codec, sound, cache). **v2.12.5** gathered every loader in the **File menu** — **Load A/B Compare** (**Ctrl+Alt+B**: choose A, then B), Multi-View Compare (**Ctrl+Alt+I**, or drop images onto its window), B source, audio, stereo, colour, stencil, annotations, playlist and EDL. **v2.12.4** put mh_PLAYer in Windows' **Open with** menu, made A/B compare drag-and-drop and fullscreen, let the sidebar follow what you do, and gave plugins text rendering. See [CHANGELOG.md](CHANGELOG.md).
 
 No Python. No dependencies. Extract the ZIP and run — or use the optional signed installer.
 
@@ -124,13 +124,13 @@ No Python. No dependencies. Extract the ZIP and run — or use the optional sign
 ## Installation
 
 1. Download the ZIP from [anti-matter-3d.com/mhplayer](https://anti-matter-3d.com/mhplayer) or the [Releases](https://github.com/MHeigan/mh_player/releases) page.
-2. Extract to any folder — no installer or admin rights required. (Prefer a managed install? The signed `mh_PLAYer_Win_x64_v2_12_5_Setup.exe` installs per-user, with shortcuts, PATH, Open with integration, and an offer to remove the previous version first.)
-3. Run `mh_PLAYer_Win_x64_v2_12_5.exe`.
+2. Extract to any folder — no installer or admin rights required. (Prefer a managed install? The signed `mh_PLAYer_Win_x64_v2_12_6_Setup.exe` installs per-user, with shortcuts, PATH, Open with integration, and an offer to remove the previous version first.)
+3. Run `mh_PLAYer_Win_x64_v2_12_6.exe`.
 4. Use **Help → Manage Shortcuts…** to create Desktop and Start Menu shortcuts.
 5. Use **Help → CLI PATH Setup…** to add mh_PLAYer to your user PATH for terminal access.
 
 ```
-mh_PLAYer_Win_x64_v2_12_5.exe       Main application (digitally signed)
+mh_PLAYer_Win_x64_v2_12_6.exe       Main application (digitally signed)
 ffmpeg\                              Bundled FFmpeg
 _internal\                           Application runtime files
 plugins\                             Six bundled plugins + example_plugin.py
@@ -221,7 +221,7 @@ See the bundled `example_plugin.py` and Appendix B of the user manual for the fu
 3. Check **Enable Anaglyph**.
 
 **Single stereo EXR workflow:**
-1. Click **Load Stereo EXR…** — mh_PLAYer auto-detects the layer pairs and enables anaglyph immediately.
+1. Click **Load Stereo EXR…** — mh_PLAYer auto-detects the layer pairs, opens the whole sequence and enables anaglyph immediately.
 
 **CLI headless anaglyph convert:**
 
@@ -271,7 +271,7 @@ mh_player_nuke.register()
 Add the `Nuke_Integration` folder to `NUKE_PATH` (or copy the script to `.nuke`). Then choose **mh_PLAYer** in Nuke's Flipbook dialog, or select a Read / Write node and use **Render → Open in mh_PLAYer** (no render; a Read opens with its own frame range). A Setup install is found automatically; otherwise point the script at the exe:
 
 ```batch
-set MH_PLAYER_PATH=C:\App\mh_PLAYer\mh_PLAYer_Win_x64_v2_12_5.exe
+set MH_PLAYER_PATH=C:\App\mh_PLAYer\mh_PLAYer_Win_x64_v2_12_6.exe
 ```
 
 See `Nuke_Integration/mh_player_nuke_Quickstart.pdf` for full setup including OCIO passthrough and exe discovery.
@@ -291,12 +291,12 @@ Every release ships with verification artefacts.
 
 **PowerShell:**
 ```powershell
-Get-FileHash mh_PLAYer_Win_x64_v2_12_5.exe -Algorithm SHA256
+Get-FileHash mh_PLAYer_Win_x64_v2_12_6.exe -Algorithm SHA256
 ```
 
 **Command Prompt:**
 ```cmd
-certutil -hashfile mh_PLAYer_Win_x64_v2_12_5.exe SHA256
+certutil -hashfile mh_PLAYer_Win_x64_v2_12_6.exe SHA256
 ```
 
 Compare the output against `SHA256SUMS.txt`. The exe is digitally signed and submitted to Microsoft WDSI and VirusTotal before every public release.

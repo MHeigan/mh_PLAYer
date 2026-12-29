@@ -3,6 +3,92 @@
 
 ---
 
+## v2.12.6 — 2026
+**Sound and picture load together  ·  Exported audio follows In/Out and the slate  ·  File information in the status bar**
+
+- `VERSION` → `2.12.6`.
+
+### New — file information in the status bar
+- The right-hand end of the status bar now describes what is loaded, in the
+  style of DJV: size, aspect ratio, channels and bit depth (for example
+  `Image: 5504×3072:1.79 RGB U8` for a still or sequence), and for a movie
+  (`Video: 1920×1080:1.78 RGB U8 …`) the codec, pixel format, frame rate,
+  bit rate and sound. It ends with the RAM cache in use against
+  its size (`Cache: 37% 2.94/24.00GB`), updated twice a second.
+- Channels and bit depth are read from the file header: U8 to U16 for
+  integer images, F16 and F32 for floating-point EXR and TIFF. Hover over the
+  line for the file name and frame count.
+- With **Load Still Image(s)…** the line follows the image on screen, since
+  stills can differ in size.
+- A video's codec details in the sidebar information panel now appear every
+  time the video opens.
+
+### Improved — sound and picture load together
+- A video with sound opens with its waveform strip already in place, showing
+  *Loading audio…*, so the viewer keeps its size when the waveform appears.
+- Press **Play** while the sound is still loading and playback starts as soon
+  as it is ready, with sound from the first frame.
+- On a very long video, if the sound needs more than a few seconds, the
+  picture starts on its own and the sound now joins in at the right place as
+  soon as it is ready.
+
+### Improved — exported audio follows In/Out and the slate
+- With **Include audio track in export** ticked, a video export now carries
+  the sound for exactly the frames exported: an In–Out range takes the
+  matching stretch of audio, the AUDIO section's Offset is kept, and a slate
+  plays in silence before the sound begins. Previously the sound always
+  started from the beginning of the clip, so a trimmed export could play out
+  of step with its picture.
+- The exported sound runs the full length of the picture, so the last frame
+  of an export with a slate is always kept.
+
+### Improved — the audio Offset in playback
+- The AUDIO section's **Offset** now behaves in playback exactly as its
+  tooltip, the manual and video export describe: a positive value delays the
+  sound, a negative value brings it earlier. With a positive offset the first
+  frames play in silence until the sound begins.
+
+### Improved — Load Stereo EXR
+- **Load Stereo EXR…** now opens the whole sequence the file belongs to, with
+  the left and right eye on every frame, so a stereo shot plays, scrubs and
+  follows exposure and display mode like any other sequence.
+
+### Fixed — details across the player
+- **Image Info** lists the type of every EXR channel (HALF, FLOAT, UINT).
+- **View → Compare → Diff Mode** and the sidebar's Wipe / Diff buttons stay in
+  step, so the Amplify slider appears with either.
+- **Export Video** and **Quick Save** keep the version in the suggested name of
+  a movie or still (`Prisms_v002.mov` suggests `Prisms_v002`), and so do the
+  shot names offered for the slate and burn-in.
+- **Multi-View Compare:** the Sync Zoom & Pan button lights up while it is on.
+- Small buttons in the sidebar and Preferences (annotation tools, refresh,
+  browse, channels, Mute) show their symbols in full.
+- The slate's lower rows (Scene / Take, Artist / Range) have more room.
+
+### Documentation
+- User Manual: a new "The File Information Line" section (5); 17.1 describes
+  how picture and sound load together; 17.3 explains that audio lines up with
+  the first frame and that In and Out points trim picture and sound together;
+  18.2 describes Include audio track in export.
+- The User Manual and Quick Start are now illustrated with screenshots of this
+  version, and every guide has bookmarks and a consistent look.
+- User Manual 24.2 describes Load Stereo EXR with whole sequences.
+- The License Agreement PDF includes the Studio Pro and Plugin Authoring terms,
+  matching LICENSE.txt.
+
+### Build / verification
+- Test harness section 38 exports a clip with a one-frame flash and beep
+  through the real export dialog — In/Out range, positive and negative
+  offset, slate — and checks every flash against its beep, and checks the
+  Offset direction and silent lead-in in playback. Section 39 checks that the
+  waveform strip is in place as a video opens, the viewer keeps its size, Play
+  waits for the sound, and sound that arrives late joins playback. Section 40
+  checks the file information line for video with and without sound, 8- and
+  16-bit PNG, 16-bit TIFF, half and float EXR, and stills. Section 41 covers the
+  stereo sequence, frame by frame for both eyes, and the details listed above.
+
+---
+
 ## v2.12.5 — 2026
 **Every loader in the File menu  ·  Load A/B Compare  ·  Multi-View Compare from the File menu and by drag-and-drop  ·  Fixes from a focused audit**
 
@@ -62,6 +148,32 @@
   were switched off. Now the same source, wipe, ROI and pixel aspect stay, and
   background caching carries on with the clip you are watching.
 
+### Improved — a shorter View menu
+- The View menu now fits a laptop screen in one column: **Zoom**,
+  **Copy Frame**, **Bookmarks** and **Proxy Resolution** are submenus. Every
+  item and every keyboard shortcut is unchanged, and Help → Find Feature
+  shows the new places.
+
+### Fixed — B sources that cannot be read
+- Load B Source…, Load A/B Compare…, Load Right Eye… and dropping a file as
+  B now tell you when the file cannot be read, and leave the current B as it
+  was. Before, an unreadable image loaded silently with no wipe, and a
+  damaged video replaced a working video B.
+
+### Fixed — EXR B sources show at once
+- An OpenEXR B source now appears in the wipe straight away. Before, the
+  wipe only came up for an EXR B when another B had been loaded first, and
+  then briefly showed that earlier B.
+
+### Improved — bundled plugins
+- Studio Watermark **v1.1**; Colour Palette, Colour Theme, Contact Sheet,
+  Field Recorder and Test Patterns **v1.0.1**. Their windows always open
+  over the player — also from Help → Find Feature — and are freed when you
+  close them, instead of staying in memory until the player exits. Studio
+  Watermark v1.1 also gives the text and image + text marks (new in v2.12.4)
+  their own version number. The Example plugin shows plugin authors how to
+  do the same.
+
 ### Fixed — plugin windows opened from Find Feature
 - A plugin started from **Help → Find Feature** (F1) now opens over the player,
   just as it does from the Plugins menu, rather than as a separate window.
@@ -78,6 +190,10 @@
   **Playlist → Send Playlist to Timeline (EDL)…** correctly, and two hints in
   the player name the right menu items (File → Open Sequence…,
   File → Load B Source…).
+- The manual opens Preferences from **Playback → Preferences…** (it said
+  the View menu) and names View → Proxy Resolution. The download page gives
+  the right minimum for Studio Watermark's text marks (v2.12.4 or newer).
+- Each bundled plugin's README has a CHANGES section and its new version.
 - User Manual: a new "The File Menu — Every Loader in One Place" section;
   File → Load A/B Compare… in A/B Compare; File → Load Images into Multi-View
   Compare… and drag-and-drop in 13.2, the Opening Files list and 10.2;
@@ -97,6 +213,10 @@
   Cancel in the range dialog (video, A/B, ROI, pixel aspect); section 34
   checks that every menu path quoted in the documents, the website pages and
   the player's own messages exists in the menus.
+- Section 35 covers unreadable and EXR B sources (image, video, Load A/B
+  Compare); section 36 the View menu (layout, height, keys, Find Feature);
+  section 37 all seven bundled plugins (owned by the player with no active
+  window; nothing left in memory after closing).
 
 ---
 
